@@ -1,18 +1,16 @@
-
 import java.util.Scanner;
 public class PedirDatos{
-    static  Scanner sc = new Scanner(System.in);
+    private static final Scanner sc = new Scanner(System.in);
 
     public static String pedirCadena(String mensaje){
-        String cadenaTemporal = "";
-        while(cadenaTemporal.equals("")){
+        while(true){
             System.out.println(mensaje+": ");
-            cadenaTemporal = sc.nextLine();
-            if (cadenaTemporal.equals("")) {
-                System.out.println("Este campo no puede estar vacío intentalo de nuevo");
+            String cadenaTemporal = sc.nextLine().trim();
+            if (!cadenaTemporal.isEmpty()) {
+                return cadenaTemporal;
             }
+            System.out.println("Error el campo no puede estar vacío");
         }
-        return cadenaTemporal;
     }
 
     public static int pedirEntero(String mensaje){
@@ -55,7 +53,7 @@ public class PedirDatos{
         String nombre = pedirCadena("Ingresa tu nombre");
         int edad = pedirEntero("Ingresa tu edad");
         double peso = pedirDecimal("Ingresa tu peso");
-
+        sc.close();
 
         System.out.println("Tu nombre es "+nombre);
         System.out.println("Tu edad es "+edad);
