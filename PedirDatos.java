@@ -6,10 +6,10 @@ public class PedirDatos{
     public static String pedirCadena(String mensaje){
         String cadenaTemporal = "";
         while(cadenaTemporal.equals("")){
-            System.out.println(mensaje);
+            System.out.println(mensaje+": ");
             cadenaTemporal = sc.nextLine();
             if (cadenaTemporal.equals("")) {
-                System.out.println("Debe de "+mensaje+" no debes de dejarlo vacio");
+                System.out.println("Este campo no puede estar vacío intentalo de nuevo");
             }
         }
         return cadenaTemporal;
@@ -17,14 +17,8 @@ public class PedirDatos{
 
     public static int pedirEntero(String mensaje){
         int numeroTemporal = 0;
-        while (numeroTemporal <= 0) {
-            System.out.println(mensaje);
-            numeroTemporal = sc.nextInt();
-            if (numeroTemporal <= 0) {
-                System.out.println("El numero debe de ser positivo");
-                sc.next(); 
-            }
-        }
+
+        
         return numeroTemporal;
     }
 
