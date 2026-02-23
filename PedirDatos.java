@@ -16,10 +16,24 @@ public class PedirDatos{
     }
 
     public static int pedirEntero(String mensaje){
-        int numeroTemporal = 0;
+        while(true){
+            System.out.println(mensaje+": ");
+            
+            //Manejo de excepciones en caso de que no sea un número
+            try {
+                int numeroTemporal = Integer.parseInt(sc.nextLine().trim());
 
-        
-        return numeroTemporal;
+                if(numeroTemporal <=0 ){
+                    System.out.println("El número debe de ser positivo");
+                }else{
+                    return numeroTemporal;
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Entrada invalida por favor ingresa un numero");
+            }
+        }
+
     }
 
     public static double pedirDecimal(String mensaje){
